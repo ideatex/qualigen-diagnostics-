@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+  output   = "../lib/generated-client"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Enquiry {
+  id        String   @id @default(uuid())
+  /// CONTACT | REPORT_REQUEST | NEWSLETTER
+  type      String   @default("CONTACT")
+  name      String
+  email     String
+  phone     String
+  message   String
+  /// NEW | CONTACTED | CLOSED
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+}
+
+model BlogPost {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  excerpt     String
+  content     String
+  coverImage  String
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Appointment {
+  id         String    @id @default(uuid())
+  name       String
+  phone      String
+  email      String?
+  /// Preferred date; the time part is the slot's start time in IST.
+  date       DateTime
+  /// morning | afternoon | evening (null on rows created before this column existed)
+  timeSlot   String?
+  service    String
+  /// Patient's notes from the booking form
+  notes      String?
+  /// Internal notes and history kept by staff
+  adminNotes String?
+  /// PENDING | CONFIRMED | COMPLETED | CANCELLED
+  status     String    @default("PENDING")
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime?
+
+  @@index([createdAt])
+  @@index([date])
+}

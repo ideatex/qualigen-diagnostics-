@@ -1,0 +1,6 @@
+[build]
+  command = "npx prisma generate && npm run db:migrate && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"

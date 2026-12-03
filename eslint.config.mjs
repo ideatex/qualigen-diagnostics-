@@ -12,7 +12,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated Prisma client – not hand-written code.
+    "lib/generated-client/**",
   ]),
+  {
+    // Plain Node scripts (CommonJS) are allowed to use require().
+    files: ["server.js", "scripts/**/*.js"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
 ]);
 
 export default eslintConfig;
